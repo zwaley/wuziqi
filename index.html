@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>五子棋游戏</h1>
+            <div class="controls">
+                <div class="difficulty-selector">
+                    <label for="difficulty">难度选择：</label>
+                    <select id="difficulty">
+                        <option value="easy">简单</option>
+                        <option value="medium" selected>中等</option>
+                        <option value="hard">困难</option>
+                    </select>
+                </div>
+                <div class="game-mode">
+                    <label for="gameMode">游戏模式：</label>
+                    <select id="gameMode">
+                        <option value="ai">人机对战</option>
+                        <option value="human">双人对战</option>
+                    </select>
+                </div>
+                <button id="newGame">新游戏</button>
+                <button id="undoMove">悔棋</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-info">
+                <div class="current-player">
+                    <span id="playerIndicator">当前玩家：黑棋</span>
+                </div>
+                <div class="score">
+                    <span>黑棋：<span id="blackScore">0</span></span>
+                    <span>白棋：<span id="whiteScore">0</span></span>
+                </div>
+            </div>
+            
+            <div class="game-board-container">
+                <canvas id="gameBoard" width="600" height="600"></canvas>
+                <div class="thinking-indicator" id="thinkingIndicator">
+                    <div class="spinner"></div>
+                    <span>AI思考中...</span>
+                </div>
+            </div>
+            
+            <div class="game-status">
+                <div id="gameMessage">点击棋盘开始游戏</div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="rules">
+                <h3>游戏规则</h3>
+                <ul>
+                    <li>黑棋先行，双方轮流下棋</li>
+                    <li>率先在横、竖、斜任一方向连成五子者获胜</li>
+                    <li>可以选择人机对战或双人对战模式</li>
+                    <li>人机对战有三种难度可选</li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
